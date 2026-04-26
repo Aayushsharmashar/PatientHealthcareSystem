@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-slate-800 bg-slate-50 antialiased selection:bg-brand-500 selection:text-white;
+  }
+}
+
+@layer components {
+  .menu {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 cursor-pointer text-slate-600 font-medium;
+  }
+
+  .menu:hover {
+    @apply bg-brand-50 text-brand-600 translate-x-1;
+  }
+
+  .menu.active {
+    @apply bg-brand-500 text-white shadow-md shadow-brand-500/20;
+  }
+
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-xl border border-white shadow-soft rounded-2xl;
+  }
+
+  .input-modern {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 outline-none transition-all duration-300;
+  }
+
+  .input-modern:focus {
+    @apply bg-white border-brand-500 ring-4 ring-brand-500/10 shadow-sm;
+  }
+
+  .label-modern {
+    @apply text-sm font-semibold text-slate-700 mb-1.5 block;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-300 shadow-md shadow-brand-500/20 hover:shadow-brand-500/30 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-6 rounded-xl transition-all duration-300;
+  }
+}
+
+/* Custom Scrollbar for a cleaner look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-300;
+}

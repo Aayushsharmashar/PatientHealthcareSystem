@@ -1,0 +1,21 @@
+import { useContext } from "react";
+import { Navigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
+
+export default function ProtectedRoute({ children, allowedRoles }) {
+  const { user, loading } = useContext(AuthContext);
+
+  if (loading) {
+    return <div className="flex h-screen items-center justify-center">Loading...</div>;
+  }
+
+  if (!user) {
+    return <Navigate to="/login" />;
+  }
+
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    return <Navigate to="/" />; // Redirect to home if unauthorized role
+  }
+
+  return children;
+}
